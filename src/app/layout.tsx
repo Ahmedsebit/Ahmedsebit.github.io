@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: siteConfig.title, template: `%s — ${siteConfig.name}` },
   description: siteConfig.description,
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${siteConfig.name}: writing` }] } },
   /* Static PNG (public/og-image.png) so GitHub Pages serves it as image/png. */
   openGraph: { title: siteConfig.title, description: siteConfig.tagline, url: siteConfig.url, siteName: siteConfig.name, type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${siteConfig.name} — Senior Applied Researcher & GenAI Engineer` }] },
   twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.tagline, images: ["/og-image.png"] },

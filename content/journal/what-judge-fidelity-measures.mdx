@@ -1,0 +1,59 @@
+---
+title: "What judge fidelity measures (and what it doesn't)"
+description: "LLM judges need a yardstick of their own. Judge fidelity checks predicted edits against what users actually changed. Here's what 83% means, and where it stops."
+date: "2026-12-29"
+category: "LLM EVALUATION"
+type: "Research note"
+status: "published"
+tags:
+  - LLM-as-a-Judge
+  - Evaluation
+featured: false
+---
+
+Every LLM-as-a-judge system has an awkward question underneath it: **who judges the judge?** If a model tells you a draft needs its tone softened, how do you know the model is right?
+
+In my [published framework for evaluating email drafts](/engineering/cost-efficient-judge), the answer is a metric called **judge fidelity**.
+
+## The definition
+
+The framework's judges [predict what a user will edit](/journal/why-predict-edits), section by section: factual edits (dates, numbers, commitments), tone edits (formality, escalation) and ask-clarity edits (missing owners or deadlines).
+
+Judge fidelity is the **agreement between those predicted section-level edits and the edits users actually made** before sending. If the judge said "the user will qualify the CFO claim and add the deadline, but leave the tone alone," and that's what happened, fidelity is high.
+
+The paper reports a weighted fidelity across the three judges, alongside each judge's own fidelity.
+
+## The results
+
+On 43 enterprise email threads, each with an LLM draft and the user-edited version:
+
+| | Combined (n=43) | Synthetic (n=25) | Real inbox (n=18) |
+| --- | --- | --- | --- |
+| Weighted fidelity | 83.0% ± 16.2 | 77.7% ± 16.8 | 90.3% ± 12.4 |
+| Factual edits | | 77.3% | 98.1% |
+| Tone edits | | 82.7% | 92.6% |
+| Ask-clarity edits | | 74.7% | 79.6% |
+
+For comparison, other approaches scored 61.5% (an optimised single prompt), 57.3% (a scalar quality score) and 47.3% (a pairwise judge).
+
+Two things stand out:
+
+- **Real threads score higher than synthetic ones** (90.3% vs 77.7%). The synthetic threads were built around deliberate failure modes, and the judges did better on the natural patterns in real mail.
+- **Ask clarity is the hardest to predict** (79.6% on real threads). My hypothesis is that whether an ask is clear depends on context the judge may not see, such as who already knows the deadline. That is untested.
+
+## What fidelity is *not*
+
+It's easy to over-read a single number, so it's worth being explicit.
+
+- **It's a calibration metric, not a production dependency.** Fidelity is computed offline, after users have edited. The production system runs on predictions alone, and fidelity tells you whether those predictions deserve trust.
+- **It's not draft quality.** High fidelity means the judge accurately predicts what users change. A draft can be poor and still be predicted well.
+- **It doesn't cover safety.** Safety is enforced separately, by hard gates that block a draft before it's sent. Those are measured by detection rate and false positives, not fidelity.
+- **It's an average with real spread.** ±16.2 points across 43 threads is a wide band. It's evidence the approach works, not a guarantee for any single draft.
+
+<Callout type="warning" title="Limits">43 threads is a modest dataset, and multimodal and cross-lingual drafts aren't covered. The next step is longitudinal calibration: tracking whether fidelity holds as the drafting model and its users change.</Callout>
+
+## Why it matters beyond email
+
+Any system whose output people edit (code suggestions, document drafts, summaries) produces this signal for free. Judge fidelity is a way to use it: not as a replacement for judges, but as the check that keeps them honest.
+
+*More in the [LLM Evaluation research note](/research/llm-evaluation) and the [architecture case study](/engineering/cost-efficient-judge).*

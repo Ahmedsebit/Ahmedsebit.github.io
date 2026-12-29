@@ -152,7 +152,7 @@ export type Experience = {
 };
 
 /** Optional CV link, e.g. "/documents/cv.pdf". Leave empty to hide. */
-const cvUrl = "";
+const cvUrl = "/documents/Ahmed_Yusuf_Sebit_CV.pdf";
 const github = "https://github.com/Ahmedsebit";
 const email = "ahmedamedy@gmail.com";
 
@@ -160,7 +160,8 @@ export const siteConfig = {
   /* ── Identity ─────────────────────────────────────────── */
   name: "Ahmed Yusuf Sebit",
   initials: "AS",
-  url: "https://ahmedsebit.com",
+  /** Canonical address used for link previews, sitemap and structured data. Change to your custom domain once its DNS points at GitHub Pages. */
+  url: "https://ahmedsebit.github.io",
   title: "Ahmed Yusuf Sebit — Senior Applied Researcher & GenAI Engineer",
   description:
     "Ahmed Yusuf Sebit is a Senior Applied Researcher, GenAI Engineer, AI Engineer and Backend Engineer with 9+ years of experience, building and publishing on production AI systems: agent orchestration, retrieval-grounded generation, and LLM evaluation.",
@@ -253,6 +254,7 @@ export const siteConfig = {
         "Implemented retrieval-grounded generation using email-thread history, related conversations, sender and contact history, user-profile signals, calendar context and relevant files.",
         "Designed a multi-judge LLM evaluation architecture covering 25 quality and safety dimensions, with independent evaluators and conditional execution.",
         "Built evaluation datasets, schemas and reporting workflows, combining LLM-based quality assessments with retrieval metrics including NDCG.",
+        "Ran controlled retrieval experiments for Outlook email search, measuring a statistically significant +6.5% NDCG@10 gain from reranking across 800 queries per arm.",
         "Diagnosed and fixed execution paths where safety-review steps were skipped or simulated, restoring the intended production safety-review workflow.",
       ],
       stack: "Python · C#/.NET · Azure OpenAI · Semantic Kernel · Promptflow",
@@ -688,7 +690,7 @@ export const siteConfig = {
     },
     {
       slug: "search-relevance",
-      highlight: { value: "Top-k", label: "fair ranking under exposure constraints · MSJAR 2026" },
+      highlight: { value: "+6.5%", label: "NDCG@10 from reranking in Outlook search · significant, 800 queries/arm" },
       category: "INFORMATION RETRIEVAL",
       title: "Search, Retrieval & Fair Ranking",
       description: "From Elasticsearch-powered legal search to retrieval evaluation for GenAI and fair top-k ranking research.",
@@ -705,6 +707,7 @@ export const siteConfig = {
         sections: [
           { heading: "Legal-information search (Open Gazettes)", body: "Built backend services and Elasticsearch-powered search and retrieval for legal-information workflows, supporting content discovery, with CI/CD and production monitoring on AWS." },
           { heading: "Retrieval for generative AI (Microsoft)", body: "Retrieval-grounded generation draws on thread history, related conversations, contact history, calendar context, and documents. Retrieval quality is measured alongside LLM judgements using metrics such as NDCG." },
+          { heading: "Reranking for Outlook email search (Microsoft)", body: "Ran controlled retrieval experiments for Outlook email search and measured a statistically significant +6.5% NDCG@10 gain from reranking, across 800 queries per arm." },
           { heading: "Fair ranking research", body: "Co-authored \"Fair and Diverse Top-k Ranking under Exact Exposure Constraints\", published in the Microsoft Research Journal of Applied Research (MSJAR), 2026." },
         ],
       },

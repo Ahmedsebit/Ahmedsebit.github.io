@@ -1,0 +1,51 @@
+---
+title: "Why predict edits instead of scoring drafts"
+description: "A 0–10 quality score tells you a draft is a 6. It doesn't tell you the user is about to delete your second sentence. Predicting the edit does."
+date: "2026-12-29"
+category: "LLM EVALUATION"
+type: "Research note"
+status: "published"
+tags:
+  - LLM-as-a-Judge
+  - Evaluation
+featured: true
+---
+
+When an assistant drafts an email for you, you almost never send it as is. You soften the tone, fix a date, take out a promise you can't keep, or rewrite the ask so it's clear who owns what. The draft is a starting point, and the edits you make are the most honest feedback the system will ever get.
+
+That observation changed how I evaluate AI-generated drafts.
+
+## What a score can't tell you
+
+The default way to evaluate generated text is a scalar score: an LLM judge reads the draft and says *7/10*. That number has three problems in practice:
+
+- **It doesn't localise the failure.** A 6 could mean a bad greeting, a wrong number, or an unclear ask. Each needs a different fix.
+- **It doesn't predict adoption.** A fluent, relevant draft can still need heavy editing before anyone would send it.
+- **It can't enforce safety.** "Mostly good, but claims the CFO approved something they didn't" shouldn't average out to a 7. It should block the draft.
+
+## Turn evaluation into prediction
+
+In [the framework I published in MSJAR](/engineering/cost-efficient-judge), the judge doesn't score the draft. It **predicts what the user will change**.
+
+Every draft is first split into fixed **canonical sections**: Subject, Greeting, Context, Ask, Supporting Details, Closing. Then judges predict, section by section, how much editing each kind of change will need: tone, facts, and the clarity of the ask. Each is scored 0–3 per section.
+
+The output is no longer "6/10". It's something like: *the user will probably qualify the claim in Context (factual, 2/3), add the deadline to the Ask (ask clarity, 1/3), and leave the tone alone (0/3).* That's a diagnosis someone can act on.
+
+## "Why not just diff the sent email?"
+
+This is the obvious objection, and it's a good one. If you eventually compare predictions to real edits, why not skip prediction and diff the draft against what the user actually sent? It's cheaper (zero LLM calls), it's exact, and it's a direct learning signal.
+
+We do use that diff, but offline, to calibrate the judges (I wrote about that in [what judge fidelity measures](/journal/what-judge-fidelity-measures)). In production, prediction is still necessary:
+
+1. **Timing.** Feedback is only useful while the user is still writing. A diff only exists after they've finished.
+2. **Safety.** A safety gate has to fire *before* the draft is sent. Afterwards it's too late.
+3. **Missing signal.** Drafts that are discarded or never sent leave nothing to diff against, and those are often the most informative failures.
+4. **Scale.** Sent-email signals are sparse and slow. Predictions let the system learn from every draft.
+
+## Does it work?
+
+On 43 enterprise email threads, predicted section-level edits agreed with users' real edits **83.0%** of the time (**90.3%** on real inbox threads), 25.6 points above a scalar-score baseline. The ablation shows where that comes from: remove the section-level prediction and fidelity drops by **17.1 points**. It's the component that lets the evaluation say *where* a draft failed, not just *that* it did.
+
+<Callout title="The takeaway">If your users edit what your model produces, their edits are your ground truth. Evaluate by predicting them, not by asking a judge for a grade.</Callout>
+
+*Read the full architecture in the [Cost-Efficient LLM-as-a-Judge case study](/engineering/cost-efficient-judge).*

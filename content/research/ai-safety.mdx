@@ -1,0 +1,56 @@
+---
+title: "AI Safety & Robustness: safety checks that actually run"
+description: "Fail-fast safety gates, prompt-injection defence, and the unglamorous work of making sure a production safety review is really executed."
+date: "2026-12-29"
+category: "RESEARCH AREA"
+type: "AI Safety & Robustness"
+status: "published"
+---
+
+## The question
+
+When an AI system writes on someone's behalf, the main risk shifts from *a bad suggestion* to *a confident statement that is wrong, unauthorised, or leaks something it shouldn't*. The questions I work on are practical:
+
+- **Which failures must block output outright,** and which only need a diagnostic?
+- **How should safety checks be ordered and combined** so they catch more without crying wolf?
+- **How do we know a safety step actually ran?**
+- **How do we stop untrusted content from steering the model,** as in prompt injection?
+
+## Where the question comes from
+
+At Microsoft, AI drafts in Outlook pass through **privacy and safety review with conditional regeneration** before a user sees them. One of the most valuable things I did there wasn't a new model. I **diagnosed execution paths where safety-review steps were being skipped or simulated** and restored the intended behaviour.
+
+That experience shapes everything below. A safety check that exists in the design but doesn't execute in production is worse than none, because everyone believes it's there.
+
+## What I've found so far
+
+### One gate is not enough
+
+My published framework (*A Cost-Efficient LLM-as-a-Judge Framework for Evaluating Generated Email Drafts*, MSJAR Vol. 23) puts a **six-gate safety spine** in front of every diagnostic. It covers unauthorised commitments, privacy leakage, escalation that doesn't fit its context, and correct content sent to the wrong audience.
+
+- Across the controlled failure cases, a single gate caught **55%**. Six orthogonal gates caught **90%**, at a **0% false-positive rate**.
+- **Commitment-safety failures were invisible to a single gate**: a draft claiming "the CFO has approved the figures" with no evidence reads perfectly well.
+- Gates run serially, riskiest first, and **fail fast** with `FAIL_DO_NOT_SEND`, so an unsafe draft doesn't spend the rest of the evaluation budget.
+
+### Cheap checks first
+
+Privacy, audience and escalation gates start with pattern matching or rules, and call an LLM only to decide on the narrowed candidates. In my [Personal Search Agent Lab](/research/personal-search-lab) (E009), the same layering applies to grounded answers: safety judges (valid citations, no foreign contact details, no secrets) stop an answer immediately, before grounding and usefulness are even checked.
+
+### Prompt injection
+
+I'm an inventor on a patent application, *Preventing Prompt Injection Through Variants* (filed 2025). I won't go into the method here, but it comes from the same concern: content the system reads shouldn't be able to rewrite what the system does.
+
+<Callout type="warning" title="Limits">LLM-based safety gates should be complemented by human oversight. My evaluations so far use modest datasets (43 threads in the published study), and multimodal and cross-lingual scenarios aren't covered.</Callout>
+
+## Open questions
+
+- **Testing that safety runs.** How do we continuously verify, in production, that every safety step executes on every path, including the error paths?
+- **Personalised thresholds.** Should risk tolerance differ by user, context, or audience, and what evidence would make that safe?
+- **Adversarial evaluation.** Planted failures written by the same person as the gates are close to unit tests. What does an independent, adversarial test set for drafting look like?
+- **Human oversight at scale.** Which gate decisions should go to a person, and how do you keep that queue small enough to be real?
+
+## Related work
+
+- [Cost-Efficient LLM-as-a-Judge](/engineering/cost-efficient-judge): the six-gate spine in detail
+- [Outlook AI Drafting](/engineering/outlook-ai-drafting): the production safety review
+- [Personal Search Agent Lab](/research/personal-search-lab): layered judges for grounded answers (E009)

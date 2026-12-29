@@ -1,0 +1,54 @@
+---
+title: "LLM Evaluation: how should judges be designed, composed, and trusted?"
+description: "What building a 25-dimension production judge system, a published cost-efficient judge framework, and a preregistered lab taught me about evaluating LLM output."
+date: "2026-12-29"
+category: "RESEARCH AREA"
+type: "LLM Evaluation"
+status: "published"
+---
+
+## The question
+
+LLM-as-a-judge has become the default way to evaluate generated text. It's cheap, fast, and scales where human review can't. But a judge is itself a model making claims, so the real question isn't *can an LLM score this?* It's:
+
+- **What should a judge measure** so that its output tells you what to fix, not just whether something is good?
+- **How should several judges be composed:** in what order, on what input, and at what cost?
+- **When can a judge be trusted,** and what evidence actually shows that?
+
+## Where the question comes from
+
+At Microsoft I designed a multi-judge evaluation architecture for AI-generated email drafts in Outlook. It uses independent evaluators across **25 quality and safety dimensions**: relevance, correctness, audience fit, commitment safety, privacy, tone, ask clarity, and more. Conditional execution runs only the judges that apply to a given draft. Around it sit evaluation datasets, schemas and reporting, which combine LLM-based quality assessments with retrieval metrics such as NDCG.
+
+Running that in production makes one thing obvious quickly: **a single score is almost useless to the people improving the system.** Users don't accept or reject drafts wholesale. They fix the tone, correct a fact, or rewrite the ask.
+
+## What I've found so far
+
+### Predict the edit, not the score
+
+In *A Cost-Efficient LLM-as-a-Judge Framework for Evaluating Generated Email Drafts* (MSJAR Vol. 23, first author), evaluation becomes a **section-level prediction task**: which canonical section (Subject, Greeting, Context, Ask, Supporting Details, Closing) will the user edit, and how? We introduced **judge fidelity**: the agreement between predicted and observed user edits.
+
+- **83.0%** weighted fidelity on 43 enterprise threads (**90.3%** on real threads), 25.6 points above scalar-score baselines.
+- Removing section-level prediction costs **17.1 points** of fidelity. It's the component that lets the evaluation say *where* a draft failed.
+
+### Composition is an architecture problem
+
+Judges that each re-read the full thread are slow, expensive, and can disagree about the facts. Building one **shared intermediate representation** and giving each judge a minimal slice of it cut tokens by **82%** and kept every evaluation within **three LLM calls**. Running diagnostics only when upstream signals flag a problem cost 2 points of fidelity but saved 50% of diagnostic cost, a trade-off worth making explicit.
+
+### Self-consistency is not validation
+
+In my independent [Personal Search Agent Lab](/research/personal-search-lab), experiment E009 put seven deterministic judges in layers (safety → grounding → usefulness) over extractive answers. They caught **all 677 planted failures**, but the failures were written alongside the judges, so that's closer to a unit test than evidence. The decisive gates looked outside the planted set: real-answer citation precision and agreement with a human reviewer. The judges held back **19.4%** of clean answers (30/155), above the preregistered 10% limit, so the verdict was `JUDGES_NOT_VALIDATED`.
+
+<Callout title="The principle">Keep three things apart: what the judge was designed to catch, how it behaves on real output, and whether people agree with it. Only the last two are evidence.</Callout>
+
+## Open questions
+
+- **Calibration over time.** Judge fidelity is computed offline. How quickly does it drift as the drafting model, users, or product change, and what should trigger recalibration?
+- **Learning the routing.** Conditional execution currently uses hand-set signals. Can routing be learned without losing the cost guarantee?
+- **Silver labels.** When generated labels stand in for human ones, what per-scenario agreement (I use Cohen's κ ≥ 0.60 and precision ≥ 0.80 as gates) is enough?
+- **Deterministic vs. model judges.** Where should cheap, auditable checks be the floor beneath LLM judges, and where do they become a ceiling?
+
+## Related work
+
+- [Cost-Efficient LLM-as-a-Judge: architecture case study](/engineering/cost-efficient-judge)
+- [Multi-Judge LLM Evaluation (production)](/engineering/llm-as-a-judge)
+- [Personal Search Agent Lab](/research/personal-search-lab), especially E009 and the draft papers *Layered Judges for Grounded Answers* and *When Can You Trust Silver Labels?*

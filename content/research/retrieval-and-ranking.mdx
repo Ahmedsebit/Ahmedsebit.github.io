@@ -1,0 +1,57 @@
+---
+title: "Retrieval & Fair Ranking: did that change really help?"
+description: "From Elasticsearch legal search to retrieval-grounded generation and preregistered experiments: what it takes to know a retrieval change is an improvement."
+date: "2026-12-29"
+category: "RESEARCH AREA"
+type: "Retrieval & Fair Ranking"
+status: "published"
+---
+
+## The question
+
+Retrieval sits underneath almost every useful AI system. If the right document never reaches the model, no amount of generation quality will save the answer. Yet retrieval changes are usually judged by one aggregate metric, after the numbers are visible, often by the person who built the change.
+
+The questions I keep returning to:
+
+- **How do we know a retrieval change helped,** and for whom?
+- **How robust is retrieval to the way people actually phrase things?**
+- **How should exposure be shared fairly** when only the top few results are ever seen?
+
+## Where the question comes from
+
+I've worked on retrieval at three very different scales:
+
+- **Open Gazettes / Andela (2017–2019):** backend services and Elasticsearch-powered search for legal-information workflows, where content discovery is the product.
+- **Microsoft (2022–present):** retrieval-grounded generation for Outlook drafts, drawing on thread history, related conversations, contacts, calendar, and files, with retrieval quality measured alongside LLM judgements using metrics such as NDCG.
+- **Research:** co-author of *Fair and Diverse Top-k Ranking under Exact Exposure Constraints* (Microsoft Research Journal of Applied Research, 2026).
+
+## What I've found so far
+
+My independent [Personal Search Agent Lab](/research/personal-search-lab) runs preregistered experiments on a synthetic personal-email benchmark (2,000 messages, 200 queries, 8 scenarios). Hypotheses, cohorts and acceptance gates are frozen before any run, and a small engine issues the verdict.
+
+### Aggregate scores hide the effect
+
+A query normaliser (E002) raised NDCG@10 by **0.220 on alias queries**, but its overall gain was **+0.011**, with a confidence interval that includes zero, and it broke two queries by treating a surname as an alias. A separately registered fix (E002b) removed both regressions: cumulative **+0.016** (CI +0.004 to +0.032), with 171 untargeted queries exactly unchanged.
+
+### Wording is the bottleneck
+
+A coverage audit found that **80 of the 83** low-scoring queries fail on vocabulary mismatch. Under a strong lexical control, queries using a paraphrased term score **0.242** NDCG@10, against **0.931** for the canonical term. *Paraphrase twins*, pairs of queries that share the same relevance judgements, measure that gap directly.
+
+### Better on average is not good enough
+
+Hybrid lexical + dense retrieval with reciprocal-rank fusion (E007) lifted paraphrased queries from **0.244 to 0.624**. But canonical queries fell from **0.908 to 0.873**, breaking a preregistered guardrail, so it wasn't adopted. Dense retrieval and cross-encoder reranking failed guardrails too, and the reranker also exceeded its 600 ms p95 budget.
+
+<Callout title="The principle">Decide what counts as success before you see the result, protect what already works with explicit guardrails, and treat "the benchmark can't measure this" as its own verdict, not a pass.</Callout>
+
+## Open questions
+
+- **Independent paraphrases.** My twins come from the same lexicon an expansion stage uses. The real test is a paraphrase set written or validated by people.
+- **Bridging wording without regressions.** Can a hybrid keep its paraphrase gains while leaving canonical queries untouched, for example by routing per query?
+- **Quality per millisecond.** A fixed latency budget plus a declared exchange rate (0.01 NDCG@10 per 100 ms) makes cost a preregistered decision. What's the right rate for interactive search?
+- **Fairness meets relevance.** How do exposure constraints interact with personalised and grounded retrieval, where the "items" are a person's own documents?
+
+## Related work
+
+- [Personal Search Agent Lab](/research/personal-search-lab), and the draft papers *Gates Before Results*, *Quality per Millisecond* and *Paraphrase Twins*
+- [Search, Retrieval & Fair Ranking](/engineering/search-relevance): the engineering case study
+- [Mini-projects on GitHub](https://github.com/Ahmedsebit/search_agent_mini_projects): BM25, fusion and reranking, rebuilt small enough to copy

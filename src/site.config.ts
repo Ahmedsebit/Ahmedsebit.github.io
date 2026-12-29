@@ -183,7 +183,7 @@ export const siteConfig = {
   profile: {
     facts: [
       { label: "Roles", value: "Senior Applied Researcher · GenAI Engineer · AI Engineer · Backend Engineer" },
-      { label: "Experience", value: "9+ years in software engineering · Microsoft since 2022" },
+      { label: "Experience", value: "9+ years in software engineering · Microsoft 2022–2026" },
       { label: "Specialism", value: "Agent orchestration · Retrieval-grounded generation · LLM evaluation" },
       { label: "Location", value: "Nairobi, Kenya · Open to relocation or remote" },
       { label: "Education", value: "MSc Computer Science, University of East London (2026) · BSc IT, JKUAT (2012)" },
@@ -247,7 +247,7 @@ export const siteConfig = {
     {
       role: "Software Engineer",
       company: "Microsoft",
-      period: "Oct 2022 — Present",
+      period: "Oct 2022 — Dec 2026",
       highlights: [
         "Built and refined production Outlook AI drafting workflows spanning inbox triage, email-thread understanding, draft generation, communication-style signals, safety review and conditional regeneration.",
         "Engineered agent orchestration, prompts and reusable skills for proactive drafts and single-thread replies, including redundant-draft suppression, already-replied detection and follow-up handling.",
@@ -344,7 +344,7 @@ export const siteConfig = {
   navCta: { href: "/contact", label: "Let's talk" },
 
   footer: {
-    statement: ["Senior Applied Researcher & GenAI Engineer.", "Backend systems since 2017. Production GenAI since 2022."],
+    statement: ["Senior Applied Researcher & GenAI Engineer.", "Backend systems since 2017. Production GenAI at Microsoft, 2022–2026."],
     note: "Nairobi, Kenya · Open to relocation or remote",
     explore: [
       { href: "/engineering", label: "Engineering" },
@@ -362,9 +362,9 @@ export const siteConfig = {
   gate: {
     kicker: "APPLIED RESEARCH · GENAI · AI ENGINEERING · BACKEND",
     headline: ["Hi, I'm Ahmed.", "Who's visiting?"],
-    lede: "At Microsoft I build, and publish on, production GenAI: agent orchestration, retrieval-grounded generation, and multi-judge LLM evaluation. Pick the view that fits you; you can switch at any time.",
+    lede: "At Microsoft (2022–2026) I built, and published on, production GenAI: agent orchestration, retrieval-grounded generation, and multi-judge LLM evaluation. Pick the view that fits you; you can switch at any time.",
     /** Short credential strip under the intro. */
-    proof: ["Microsoft · production GenAI", "9+ years in software", "First-author MSJAR paper", "Patent application filed"],
+    proof: ["Ex-Microsoft · production GenAI", "9+ years in software", "First-author MSJAR paper", "Patent application filed"],
     /** The fourth card, which opens the full homepage at /explore. */
     explore: { label: "Just exploring", who: "Curious visitors", shows: "A bit of everything" },
   },
@@ -379,14 +379,14 @@ export const siteConfig = {
       hero: {
         kicker: "FOR RECRUITERS & HIRING MANAGERS",
         headline: ["Senior Applied Researcher", "& GenAI Engineer."],
-        lede: "Also an AI engineer and backend engineer, with 9+ years in software. At Microsoft I build production GenAI for Outlook (agents, retrieval-grounded generation, LLM evaluation) and publish on it as first author. Based in Nairobi, open to relocation or remote.",
+        lede: "Also an AI engineer and backend engineer, with 9+ years in software. At Microsoft (2022–2026) I built production GenAI for Outlook (agents, retrieval-grounded generation, LLM evaluation) and published on it as first author. Based in Nairobi, open to relocation or remote.",
         primaryCta: cvUrl ? { href: cvUrl, label: "Download CV" } : { href: "/contact", label: "Get in touch" },
         secondaryCta: { href: "#work", label: "See selected work" },
         panel: {
           kicker: "IN NUMBERS",
           stats: [
             { value: "9+", label: "years in software engineering" },
-            { value: "2022", label: "joined Microsoft to build production GenAI" },
+            { value: "4 yrs", label: "building production GenAI at Microsoft (2022–2026)" },
             { value: "2", label: "published papers, 1 as first author" },
             { value: "4", label: "roles: research, GenAI, AI and backend engineering" },
           ],
@@ -510,7 +510,7 @@ export const siteConfig = {
       /** Line 1 is plain, line 2 is highlighted in the accent colour. */
       headline: ["Building intelligent systems.", "Exploring what comes next."],
       lede:
-        "I'm Ahmed Yusuf Sebit, a Senior Applied Researcher and GenAI, AI and backend engineer with 9+ years in software engineering. At Microsoft I build production AI drafting workflows for Outlook, and I research LLM evaluation, personalisation, and retrieval.",
+        "I'm Ahmed Yusuf Sebit, a Senior Applied Researcher and GenAI, AI and backend engineer with 9+ years in software engineering. At Microsoft (2022–2026) I built production AI drafting workflows for Outlook, and I research LLM evaluation, personalisation, and retrieval.",
       primaryCta: { href: "/engineering", label: "Explore my work" },
       panel: {
         kicker: "AT A GLANCE",
@@ -524,7 +524,7 @@ export const siteConfig = {
       } as HeroPanel,
       secondaryCta: { href: "/research", label: "Explore research" },
       metaLeft: "NAIROBI, KENYA · WORKING GLOBALLY",
-      metaRight: "9+ YEARS · MICROSOFT SINCE 2022",
+      metaRight: "9+ YEARS · EX-MICROSOFT",
       art: {
         show: true,
         /** Optional small labels around the artwork. Leave empty to hide. */
@@ -587,7 +587,7 @@ export const siteConfig = {
       kicker: "A LITTLE ABOUT ME",
       headline: ["Curious by nature.", "Practical by design."],
       paragraphs: [
-        "I started in IT operations at a pathology lab in Nairobi, moved into backend engineering at Safaricom, Andela, BRCK and Lori Systems, and since 2022 have built production GenAI systems at Microsoft.",
+        "I started in IT operations at a pathology lab in Nairobi, moved into backend engineering at Safaricom, Andela, BRCK and Lori Systems, and from 2022 to 2026 built production GenAI systems at Microsoft.",
         "Along the way I've filed a patent application on prompt-injection prevention (with two more in progress), published a cost-efficient LLM-as-a-Judge framework as first author, co-authored a paper on fair ranking, and completed an MSc in Computer Science. This site documents that work, my research directions, and lessons from building.",
       ],
       linkLabel: "More about my journey",
@@ -627,7 +627,7 @@ export const siteConfig = {
       detail: {
         category: "GENERATIVE AI / PRODUCTION SYSTEMS",
         summary: "Production AI drafting workflows in Outlook spanning inbox triage, email-thread understanding, draft generation, communication-style signals, safety review, and conditional regeneration.",
-        role: "Software Engineer, Microsoft (Oct 2022 — present)",
+        role: "Software Engineer, Microsoft (Oct 2022 — Dec 2026)",
         stack: "Python · C#/.NET · Azure OpenAI · Semantic Kernel · Promptflow",
         inProgress: false,
         sections: [

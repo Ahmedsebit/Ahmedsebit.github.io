@@ -32,7 +32,6 @@ const jsonLd = {
       url: siteConfig.url,
       jobTitle: "Senior Applied Researcher & GenAI Engineer",
       description: siteConfig.description,
-      worksFor: { "@type": "Organization", name: "Microsoft" },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University of East London" },
         { "@type": "CollegeOrUniversity", name: "Jomo Kenyatta University of Agriculture and Technology" },

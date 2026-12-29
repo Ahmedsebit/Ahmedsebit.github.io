@@ -45,7 +45,7 @@ NEXT_DIST_DIR=.next-check npx next build
 
 ## Before launch
 1. **CV:** put the PDF at `public/documents/cv.pdf` and set `cvUrl` in `src/site.config.ts`. The recruiter view's main button and contact section switch to "Download CV".
-2. **Email:** confirm `hello@ahmedsebit.com` receives mail (or change `email` in the config).
+2. **Email:** the public contact address is `email` in the config (currently ahmedamedy@gmail.com).
 3. **Paper links:** add an `href` to each item in `publications`, and a Google Scholar URL in `social.scholar`.
 4. **Job titles:** keep the positioning on the site consistent with LinkedIn.
 5. **Deploy:** see below, then verify DNS and test a link preview (LinkedIn Post Inspector, Slack).

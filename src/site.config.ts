@@ -154,7 +154,7 @@ export type Experience = {
 /** Optional CV link, e.g. "/documents/cv.pdf". Leave empty to hide. */
 const cvUrl = "";
 const github = "https://github.com/Ahmedsebit";
-const email = "hello@ahmedsebit.com";
+const email = "ahmedamedy@gmail.com";
 
 export const siteConfig = {
   /* ── Identity ─────────────────────────────────────────── */

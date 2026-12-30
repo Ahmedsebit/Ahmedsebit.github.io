@@ -39,7 +39,7 @@ A coverage audit found that **80 of the 83** low-scoring queries fail on vocabul
 
 ### Better on average is not good enough
 
-Hybrid lexical + dense retrieval with reciprocal-rank fusion (E007) lifted paraphrased queries from **0.244 to 0.624**. But canonical queries fell from **0.908 to 0.873**, breaking a preregistered guardrail, so it wasn't adopted. Dense retrieval and cross-encoder reranking failed guardrails too, and the reranker also exceeded its 600 ms p95 budget.
+Hybrid lexical + dense retrieval with reciprocal-rank fusion (E007) lifted paraphrased twins from **0.244 to 0.624** NDCG@10. But queries in the corpus's own wording fell by **0.079**, breaking a preregistered guardrail, so it wasn't adopted. Dense retrieval and cross-encoder reranking failed guardrails too, and the reranker also exceeded its 600 ms p95 budget. In [Paraphrase Twins](/research/paraphrase-twins) I show that every neural stage pays for its wording gains this way, by an amount the original robustness gates didn't check.
 
 <Callout title="The principle">Decide what counts as success before you see the result, protect what already works with explicit guardrails, and treat "the benchmark can't measure this" as its own verdict, not a pass.</Callout>
 
@@ -52,6 +52,6 @@ Hybrid lexical + dense retrieval with reciprocal-rank fusion (E007) lifted parap
 
 ## Related work
 
-- [Personal Search Agent Lab](/research/personal-search-lab), and the draft papers *Gates Before Results*, *Quality per Millisecond* and *Paraphrase Twins*
+- [Personal Search Agent Lab](/research/personal-search-lab), and the working papers [Gates Before Results](/research/gates-before-results) (which includes the latency gates), [A Synthetic Personal-Search Benchmark That Publishes Its Own Audit](/research/synthetic-benchmark-audit) and [Paraphrase Twins](/research/paraphrase-twins)
 - [Search, Retrieval & Fair Ranking](/engineering/search-relevance): the engineering case study
 - [Mini-projects on GitHub](https://github.com/Ahmedsebit/search_agent_mini_projects): BM25, fusion and reranking, rebuilt small enough to copy

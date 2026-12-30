@@ -187,7 +187,7 @@ export const siteConfig = {
       { label: "Specialism", value: "Agent orchestration · Retrieval-grounded generation · LLM evaluation" },
       { label: "Location", value: "Nairobi, Kenya · Open to relocation or remote" },
       { label: "Education", value: "MSc Computer Science, University of East London (2026) · BSc IT, JKUAT (2012)" },
-      { label: "Patents & papers", value: "1 patent application filed, 2 in progress · 2 published papers (1 as first author)" },
+      { label: "Patents & papers", value: "1 patent application filed, 2 in progress · 2 peer-reviewed papers (1 as first author) · 3 working papers with public code and evidence" },
       /** TODO (optional): e.g. "Available from March 2027". */
       { label: "Availability", value: "" },
     ],
@@ -390,7 +390,7 @@ export const siteConfig = {
           stats: [
             { value: "9+", label: "years in software engineering" },
             { value: "4 yrs", label: "building production GenAI at Microsoft (2022–2026)" },
-            { value: "2", label: "published papers, 1 as first author" },
+            { value: "2 + 3", label: "peer-reviewed papers (1 first-author) + working papers" },
             { value: "4", label: "roles: research, GenAI, AI and backend engineering" },
           ],
           link: { href: "https://www.linkedin.com/in/ahmedamedy", label: "LinkedIn profile" },
@@ -519,7 +519,7 @@ export const siteConfig = {
         kicker: "AT A GLANCE",
         stats: [
           { value: "9+", label: "years in software engineering" },
-          { value: "2", label: "published papers, 1 as first author" },
+          { value: "2 + 3", label: "peer-reviewed papers (1 first-author) + working papers" },
           { value: "83%", label: "judge fidelity with real user edits" },
           { value: "25", label: "quality & safety dimensions evaluated in production" },
         ],
@@ -681,7 +681,7 @@ export const siteConfig = {
     },
     {
       slug: "personal-search-lab",
-      highlight: { value: "11", label: "preregistered experiments · 0 changes adopted silently" },
+      highlight: { value: "9", label: "preregistered experiments · 3 working papers · 0 changes adopted silently" },
       href: "/research/personal-search-lab",
       category: "RESEARCH · OPEN SOURCE",
       title: "Personal Search Agent Lab",

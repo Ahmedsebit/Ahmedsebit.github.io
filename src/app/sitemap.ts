@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const staticPaths = ["", "/explore", ...siteConfig.audiences.map((a) => `/for/${a.id}`), "/about", "/engineering", "/research", "/journal", "/writing", "/contact"];
+  const staticPaths = ["", "/explore", ...siteConfig.audiences.map((a) => `/for/${a.id}`), "/about", "/engineering", "/research", "/research/gates-before-results", "/journal", "/writing", "/contact"];
   const projectPaths = siteConfig.projects.filter((p) => p.detail || p.href).map(projectHref);
   const researchPaths = getPublishedEntries("research").map((e) => `/research/${e.slug}`);
   const entryPaths = (["journal", "writing"] as const).flatMap((c) => [

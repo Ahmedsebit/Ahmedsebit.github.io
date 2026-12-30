@@ -136,7 +136,7 @@ export type Publication = {
   detail: string;
   year?: string;
   /** "published" items are listed first; others are labelled as in progress. */
-  status: "published" | "filed" | "manuscript" | "pending";
+  status: "published" | "working" | "filed" | "manuscript" | "pending";
   href?: string;
 };
 
@@ -318,6 +318,7 @@ export const siteConfig = {
   publications: [
     { title: "A Cost-Efficient LLM-as-a-Judge Framework for Evaluating Generated Email Drafts", role: "First author, with V. Ho, R. Agrawal, K. Minjire, S. Trajanovski and S. Grell", detail: "Microsoft Research Journal of Applied Research (MSJAR), Vol. 23, pp. 403–411", status: "published" },
     { title: "Fair and Diverse Top-k Ranking under Exact Exposure Constraints", role: "Co-author", detail: "Microsoft Research Journal of Applied Research (MSJAR)", year: "2026", status: "published" },
+    { title: "Gates Before Results: Machine-Checkable Adoption Verdicts for Preregistered Retrieval Experiments", role: "Sole author", detail: "Working paper, with public code and evidence", year: "2026", status: "working", href: "/research/gates-before-results" },
     { title: "Mutation-Aware User Trajectories for Personalized AI Systems: A Judge-Based Study of Relevance in Email Drafting", role: "Author", detail: "Research manuscript", status: "manuscript" },
   ] as Publication[],
 

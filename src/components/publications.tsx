@@ -1,9 +1,10 @@
 import { siteConfig, type Publication } from "@/site.config";
 
-const statusLabel: Record<Publication["status"], string> = { published: "Published", filed: "Application filed", manuscript: "Manuscript", pending: "In progress" };
+const statusLabel: Record<Publication["status"], string> = { published: "Published", working: "Working paper", filed: "Application filed", manuscript: "Manuscript", pending: "In progress" };
 
 function Item({ p }: { p: Publication }) {
-  const title = p.href ? <a href={p.href} target="_blank" rel="noreferrer">{p.title}</a> : p.title;
+  const external = p.href?.startsWith("http");
+  const title = p.href ? <a href={p.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{p.title}</a> : p.title;
   return (
     <li className="pub-item">
       <span className={`status-label${p.status === "published" ? " is-published" : ""}`}>{statusLabel[p.status]}{p.year && ` · ${p.year}`}</span>

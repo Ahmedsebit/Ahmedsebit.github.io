@@ -464,3 +464,7 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
 
 /* Links inside running text (not the underlined block-style .text-link). */
 .inline-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Citation block on paper pages */
+.code-block { overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: 13px/1.65 var(--font-mono); }
+.code-block code { background: none; padding: 0; border: 0; font: inherit; color: inherit; }

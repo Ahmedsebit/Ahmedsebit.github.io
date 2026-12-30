@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-/* Sources: github.com/Ahmedsebit/search_agent_mini_projects (README, updated/READ_ME.txt and the
-   seven draft papers in updated/), evidence run run-20261127-115610. Keep figures in sync with those. */
+/* Sources: the working paper Gates Before Results (/research/gates-before-results) and the evidence run
+   run-20261127-115610 in github.com/Ahmedsebit/personal_search_agent_lab/tree/main/evidence. Keep figures in sync. */
 
 const LAB_REPO = "https://github.com/Ahmedsebit/personal_search_agent_lab";
 const MINI_REPO = "https://github.com/Ahmedsebit/search_agent_mini_projects";
@@ -17,7 +17,7 @@ const stats = [
   { value: "11", label: "experiments, each with hypotheses and gates frozen before any run" },
   { value: "7", label: "machine-checkable verdicts, from ADOPT_CANDIDATE to NOT_EVALUABLE" },
   { value: "0", label: "stages silently adopted. Every change had to clear its gates" },
-  { value: "7", label: "working papers drafted from one frozen, hashed evidence run" },
+  { value: "1", label: "working paper published with its full evidence; more in draft" },
 ];
 
 type Verdict = "retained" | "superseded" | "adopt" | "hold" | "fail" | "na" | "proto";
@@ -32,9 +32,9 @@ const experiments: { id: string; technique: string; verdict: Verdict; result: st
   { id: "E003", technique: "Field weighting and explicit recency", verdict: "fail", result: "Targeted effects were positive and the combined arm gained +0.033 overall, but it lost 0.050 on mixed queries: guardrail failure." },
   { id: "E004", technique: "Controlled synonym expansion", verdict: "hold", result: "Engine verdict ADOPT_CANDIDATE, recorded as HOLD_COST_UNVERIFIED because the idle-machine timing condition wasn't met." },
   { id: "E005", technique: "Structured filters (sender, subject, dates)", verdict: "na", result: "NOT_EVALUABLE: no human labels, and recipient queries had zero eligible candidates." },
-  { id: "E006", technique: "Dense retrieval (MiniLM, exact cosine)", verdict: "fail", result: "Narrowed the wording gap (mean twin gap 0.157), but failed a guardrail." },
+  { id: "E006", technique: "Dense retrieval (MiniLM, exact cosine)", verdict: "fail", result: "Narrowed the wording gap (mean twin gap 0.157), but person queries fell 0.059 and a protected query dropped to zero: guardrail failure." },
   { id: "E007", technique: "Hybrid lexical + dense, reciprocal-rank fusion", verdict: "fail", result: "Paraphrased queries rose from 0.244 to 0.624 NDCG@10, but canonical queries fell from 0.908 to 0.873: guardrail failure." },
-  { id: "E008", technique: "Cross-encoder reranking", verdict: "fail", result: "Guardrail failure; observed p95 also exceeded its 600 ms budget." },
+  { id: "E008", technique: "Cross-encoder reranking", verdict: "fail", result: "+0.119 NDCG@10 overall and every protected cohort improved, but one protected query lost 0.035: guardrail failure. Observed p95 (691 ms) also exceeded its 600 ms budget." },
   { id: "E009", technique: "Extractive answers + layered judges", verdict: "fail", result: "JUDGES_NOT_VALIDATED: 19.4% of clean answers held back (30/155), above the 10% limit. All 677 planted failures caught, which only shows self-consistency." },
   { id: "E010–E011", technique: "Proactive attention, community alerts", verdict: "proto", result: "Early prototypes for proactive search (study design E012). Not study results." },
 ];
@@ -68,7 +68,7 @@ export default function PersonalSearchLabPage() {
       <span className="eyebrow">RESEARCH PROGRAMME / INFORMATION RETRIEVAL</span>
       <h1>Personal Search<br /><em>Agent Lab.</em></h1>
       <p className="page-lede">Can small changes to a personal email search engine be evaluated honestly? Every experiment here fixes its hypotheses, query cohorts and acceptance gates before it runs, and a small engine, not the author, decides whether a change is adopted.</p>
-      <span className="status-label">Independent research · 7 working papers in draft · synthetic data · human audits pending</span>
+      <span className="status-label">Independent research · 1 working paper published · synthetic data · human audits pending</span>
 
       <div className="detail-meta">
         <div><small>ROLE</small><b>Researcher and engineer · sole author</b></div>
@@ -79,6 +79,7 @@ export default function PersonalSearchLabPage() {
 
       <div className="repo-links">
         <a href={LAB_REPO} target="_blank" rel="noreferrer" className="button button-dark">The lab: experiments <ArrowUpRight size={16} /></a>
+        <Link href="/research/gates-before-results" className="button button-quiet">The paper: Gates Before Results <ArrowUpRight size={16} /></Link>
         <a href={MINI_REPO} target="_blank" rel="noreferrer" className="button button-quiet">Mini-projects: E001–E011 rebuilt <ArrowUpRight size={16} /></a>
       </div>
 
@@ -134,8 +135,8 @@ export default function PersonalSearchLabPage() {
       </section>
 
       <section className="detail-section">
-        <h2>Working papers (drafts)</h2>
-        <p>Seven drafts, all written from the same frozen evidence run. Author and publication review are still pending, and anything unfinished is marked as pending in the drafts rather than filled in.</p>
+        <h2>Papers</h2>
+        <p><b><Link href="/research/gates-before-results">Gates Before Results</Link></b> is out as a working paper, with the full evidence run public on GitHub. It merges drafts A, B and C below and reports E001 to E008. The remaining drafts are still in progress, all written from the same frozen evidence run.</p>
         <ul className="paper-list">
           {papers.map(([k, t, d]) => <li key={k}><span className="mono">{k}</span><div><b>{t}</b><p>{d}</p></div></li>)}
         </ul>

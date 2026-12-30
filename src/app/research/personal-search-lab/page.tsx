@@ -17,7 +17,7 @@ const stats = [
   { value: "11", label: "experiments, each with hypotheses and gates frozen before any run" },
   { value: "7", label: "machine-checkable verdicts, from ADOPT_CANDIDATE to NOT_EVALUABLE" },
   { value: "0", label: "stages silently adopted. Every change had to clear its gates" },
-  { value: "1", label: "working paper published with its full evidence; more in draft" },
+  { value: "3", label: "working papers published with their full evidence" },
 ];
 
 type Verdict = "retained" | "superseded" | "adopt" | "hold" | "fail" | "na" | "proto";
@@ -30,23 +30,13 @@ const experiments: { id: string; technique: string; verdict: Verdict; result: st
   { id: "E002", technique: "Query normalisation (aliases, initials, hyphens)", verdict: "superseded", result: "Passed its four gates: +0.220 NDCG@10 on alias queries. But the overall gain was +0.011 with a CI that includes zero (−0.004 to +0.029), and it caused two regressions where a surname was treated as an alias, so a separately registered fix followed." },
   { id: "E002b", technique: "Context-aware normalisation, protected name spans", verdict: "retained", result: "Both regressions removed; cumulative +0.016 (CI +0.004 to +0.032), with 171 untargeted queries exactly unchanged. The retained control." },
   { id: "E003", technique: "Field weighting and explicit recency", verdict: "fail", result: "Targeted effects were positive and the combined arm gained +0.033 overall, but it lost 0.050 on mixed queries: guardrail failure." },
-  { id: "E004", technique: "Controlled synonym expansion", verdict: "hold", result: "Engine verdict ADOPT_CANDIDATE, recorded as HOLD_COST_UNVERIFIED because the idle-machine timing condition wasn't met." },
+  { id: "E004", technique: "Controlled synonym expansion", verdict: "fail", result: "Engine verdict ADOPT_CANDIDATE. Re-timed on an idle machine (CPU under 5%): cost verified, +0.35 ms p95. Still not adopted, because the lexicon is the one that generated the benchmark's paraphrases (an oracle). That rule was recorded after the results, and is labelled as such." },
   { id: "E005", technique: "Structured filters (sender, subject, dates)", verdict: "na", result: "NOT_EVALUABLE: no human labels, and recipient queries had zero eligible candidates." },
   { id: "E006", technique: "Dense retrieval (MiniLM, exact cosine)", verdict: "fail", result: "Narrowed the wording gap (mean twin gap 0.157), but person queries fell 0.059 and a protected query dropped to zero: guardrail failure." },
   { id: "E007", technique: "Hybrid lexical + dense, reciprocal-rank fusion", verdict: "fail", result: "Paraphrased queries rose from 0.244 to 0.624 NDCG@10, but canonical queries fell from 0.908 to 0.873: guardrail failure." },
   { id: "E008", technique: "Cross-encoder reranking", verdict: "fail", result: "+0.119 NDCG@10 overall and every protected cohort improved, but one protected query lost 0.035: guardrail failure. Observed p95 (691 ms) also exceeded its 600 ms budget." },
   { id: "E009", technique: "Extractive answers + layered judges", verdict: "fail", result: "JUDGES_NOT_VALIDATED: 19.4% of clean answers held back (30/155), above the 10% limit. All 677 planted failures caught, which only shows self-consistency." },
   { id: "E010–E011", technique: "Proactive attention, community alerts", verdict: "proto", result: "Early prototypes for proactive search (study design E012). Not study results." },
-];
-
-const papers = [
-  ["A", "Preregistered Lexical Baselines for Personal Email Search", "What normalisation and field/temporal signals actually buy."],
-  ["B", "Gates Before Results", "Preregistration and machine-checkable adoption verdicts for retrieval experiments."],
-  ["C", "Quality per Millisecond", "Cost-aware gates for adopting hybrid and neural retrieval."],
-  ["D", "Paraphrase Twins", "Measuring lexical and neural robustness to rewording."],
-  ["E", "When Can You Trust Silver Labels?", "Per-scenario agreement gates, and LLM judges with shared analysis."],
-  ["F", "Layered Judges for Grounded Answers", "Cheap, auditable checks for safe, cited answers over email."],
-  ["G", "A Synthetic Personal-Search Benchmark", "A benchmark that publishes its own coverage audit."],
 ];
 
 const findings = [
@@ -68,7 +58,7 @@ export default function PersonalSearchLabPage() {
       <span className="eyebrow">RESEARCH PROGRAMME / INFORMATION RETRIEVAL</span>
       <h1>Personal Search<br /><em>Agent Lab.</em></h1>
       <p className="page-lede">Can small changes to a personal email search engine be evaluated honestly? Every experiment here fixes its hypotheses, query cohorts and acceptance gates before it runs, and a small engine, not the author, decides whether a change is adopted.</p>
-      <span className="status-label">Independent research · 1 working paper published · synthetic data · human audits pending</span>
+      <span className="status-label">Independent research · 3 working papers published · synthetic data · human audits pending</span>
 
       <div className="detail-meta">
         <div><small>ROLE</small><b>Researcher and engineer · sole author</b></div>
@@ -136,19 +126,22 @@ export default function PersonalSearchLabPage() {
 
       <section className="detail-section">
         <h2>Papers</h2>
-        <p><b><Link href="/research/gates-before-results">Gates Before Results</Link></b> is out as a working paper, with the full evidence run public on GitHub. It merges drafts A, B and C below and reports E001 to E008. The remaining drafts are still in progress, all written from the same frozen evidence run.</p>
+        <p>Three working papers, each written from the same frozen evidence run, with the code and evidence public and archived on Zenodo.</p>
         <ul className="paper-list">
-          {papers.map(([k, t, d]) => <li key={k}><span className="mono">{k}</span><div><b>{t}</b><p>{d}</p></div></li>)}
+          <li><span className="mono">1</span><div><b><Link href="/research/gates-before-results">Gates Before Results</Link></b><p>The method: pass marks frozen as data before each run, seven verdicts, and E001 to E008 in full.</p></div></li>
+          <li><span className="mono">2</span><div><b><Link href="/research/synthetic-benchmark-audit">A Synthetic Personal-Search Benchmark That Publishes Its Own Audit</Link></b><p>What the benchmark can and can&apos;t measure, and why metadata-labelled extensions failed before human review.</p></div></li>
+          <li><span className="mono">3</span><div><b><Link href="/research/paraphrase-twins">Paraphrase Twins</Link></b><p>Query pairs one word apart: neural stages narrow the wording gap but lower the wording that already worked.</p></div></li>
         </ul>
+        <p>Draft F (layered judges for grounded answers) is still in progress.</p>
       </section>
 
       <section className="detail-section">
         <h2>Limitations and what&apos;s next</h2>
-        <p>All data is synthetic, and no human judgements have been fabricated. Results describe this benchmark, not real mailboxes. Timing is observational: the machine wasn&apos;t verified idle. The paraphrase twins come from the same ten-pair lexicon the expansion stage uses, so that stage has an oracle advantage.</p>
+        <p>All data is synthetic, and no human judgements have been fabricated. Results describe this benchmark, not real mailboxes. Timing is observational except for E004, which was re-timed on a verified idle machine. The paraphrase twins come from the same ten-pair lexicon the expansion stage uses, so that stage has an oracle advantage.</p>
         <ul>
           <li>Blind human grading: 190 + 134 relevance pairs and 40 answers, before any silver scenario or the E009 judges can be validated.</li>
           <li>An independent paraphrase set (U1b), written or validated by people, as the real robustness test.</li>
-          <li>A controlled, idle-machine timing replication; any cheaper reranker (e.g. E008b) under its own registration.</li>
+          <li>Idle-machine timing for the neural stages (E004 is done); any cheaper reranker (e.g. E008b) under its own registration.</li>
           <li>E012: a preregistered study of proactive search.</li>
         </ul>
       </section>

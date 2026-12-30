@@ -28,7 +28,7 @@ const rows: [string, string, string][] = [
   ["E002", "Query normalisation: +0.011 overall (CI −0.004 to +0.029), two hidden regressions", "Passed its gates; superseded"],
   ["E002b", "Context-aware fix, preregistered as a new experiment: +0.016 cumulative (CI +0.004 to +0.032)", "Retained control"],
   ["E003", "Field and recency scoring: each arm improved its target cohort", "Not adopted: guardrails failed"],
-  ["E004", "Fixed synonym lexicon: +0.322, but the lexicon is the benchmark's own (an oracle)", "Engine candidate; held"],
+  ["E004", "Fixed synonym lexicon: +0.322, but the lexicon is the benchmark's own (an oracle). Cost later verified on an idle machine", "Not adopted: oracle"],
   ["E005", "Structured search on metadata-derived labels with no human audit", "Not evaluable"],
   ["E006", "Dense retrieval: +0.048 overall", "Not adopted: guardrails failed"],
   ["E007", "Hybrid (rank fusion): +0.116 overall, but canonical queries −0.079", "Not adopted: guardrails failed"],

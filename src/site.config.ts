@@ -319,6 +319,8 @@ export const siteConfig = {
     { title: "A Cost-Efficient LLM-as-a-Judge Framework for Evaluating Generated Email Drafts", role: "First author, with V. Ho, R. Agrawal, K. Minjire, S. Trajanovski and S. Grell", detail: "Microsoft Research Journal of Applied Research (MSJAR), Vol. 23, pp. 403–411", status: "published" },
     { title: "Fair and Diverse Top-k Ranking under Exact Exposure Constraints", role: "Co-author", detail: "Microsoft Research Journal of Applied Research (MSJAR)", year: "2026", status: "published" },
     { title: "Gates Before Results: Machine-Checkable Adoption Verdicts for Preregistered Retrieval Experiments", role: "Sole author", detail: "Working paper · code and evidence: doi:10.5281/zenodo.25783496", year: "2026", status: "working", href: "/research/gates-before-results" },
+    { title: "A Synthetic Personal-Search Benchmark That Publishes Its Own Audit: Coverage, Deduplication and the Limits of Metadata-Derived Labels", role: "Sole author", detail: "Working paper · data and evidence: doi:10.5281/zenodo.25783496", year: "2026", status: "working", href: "/research/synthetic-benchmark-audit" },
+    { title: "Paraphrase Twins: What Dense, Hybrid and Re-ranking Stages Trade for Wording Robustness in Personal Search", role: "Sole author", detail: "Working paper · code and evidence: doi:10.5281/zenodo.25783496", year: "2026", status: "working", href: "/research/paraphrase-twins" },
     { title: "Mutation-Aware User Trajectories for Personalized AI Systems: A Judge-Based Study of Relevance in Email Drafting", role: "Author", detail: "Research manuscript", status: "manuscript" },
   ] as Publication[],
 

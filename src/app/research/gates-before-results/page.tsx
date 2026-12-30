@@ -8,6 +8,8 @@ import { ArrowUpRight, Download } from "lucide-react";
 const PDF = "/documents/gates-before-results.pdf";
 const EVIDENCE = "https://github.com/Ahmedsebit/personal_search_agent_lab/tree/main/evidence";
 const LAB_REPO = "https://github.com/Ahmedsebit/personal_search_agent_lab";
+const DOI = "10.5281/zenodo.25783496";
+const DOI_URL = `https://doi.org/${DOI}`;
 
 export const metadata: Metadata = {
   title: "Gates Before Results — Working paper",
@@ -55,12 +57,13 @@ export default function GatesBeforeResultsPage() {
         <div><small>AUTHOR</small><b>Ahmed Yusuf Sebit · independent research</b></div>
         <div><small>BENCHMARK</small><b>Synthetic personal email: 2,000 messages, 200 queries, 8 scenarios</b></div>
         <div><small>STAGES JUDGED</small><b>BM25 · query normalisation · field and recency scoring · synonyms · dense · hybrid · cross-encoder</b></div>
-        <div><small>EVIDENCE</small><b>Frozen run with per-query outputs, gate reports, logs and hashes, all public</b></div>
+        <div><small>EVIDENCE</small><b>Frozen run with per-query outputs, gate reports, logs and hashes, archived on Zenodo: <a href={DOI_URL} target="_blank" rel="noreferrer">doi:{DOI}</a></b></div>
       </div>
 
       <div className="repo-links">
         <a href={PDF} className="button button-dark" download>Read the paper (PDF) <Download size={16} /></a>
         <a href={EVIDENCE} target="_blank" rel="noreferrer" className="button button-quiet">Evidence on GitHub <ArrowUpRight size={16} /></a>
+        <a href={DOI_URL} target="_blank" rel="noreferrer" className="button button-quiet">Zenodo archive (DOI) <ArrowUpRight size={16} /></a>
       </div>
 
       <div className="stat-grid">
@@ -108,6 +111,7 @@ export default function GatesBeforeResultsPage() {
       <section className="detail-section">
         <h2>Cite</h2>
         <pre className="code-block"><code>{bibtex}</code></pre>
+        <p>To cite the code and evidence specifically, use the Zenodo record: <a href={DOI_URL} target="_blank" rel="noreferrer">doi:{DOI}</a>.</p>
       </section>
 
       <div className="detail-callout">
